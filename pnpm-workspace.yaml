@@ -1,10 +1,11 @@
 packages:
   - "."
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@0.3.1
-  vite-plus: 0.3.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
 overrides:
-  vite: "catalog:"
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  '@modelcontextprotocol/sdk': 1.32.2
 peerDependencyRules:
   allowAny:
     - vite

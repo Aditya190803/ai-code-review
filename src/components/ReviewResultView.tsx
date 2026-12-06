@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Box, Text, useInput } from 'ink';
-import { marked } from 'marked';
-import TerminalRenderer from 'marked-terminal';
+import { Marked } from 'marked';
+import { markedTerminal } from 'marked-terminal';
 import clipboard from 'clipboardy';
 import { useArrowBurstGuard, useMouseWheel, useTerminalSize } from './TUIUtils.js';
 
@@ -33,12 +33,12 @@ export const ReviewResultView = ({
     const viewportHeight = Math.max(rows - (isCramped ? PADDING_CRAMPED : PADDING_NORMAL), MIN_VIEWPORT_HEIGHT);
 
     const renderedMarkdown = useMemo(() => {
-        const renderer = new TerminalRenderer({
+        const marked = new Marked(markedTerminal({
             width: termWidth,
             reflowText: true,
-        }) as never;
+        }));
 
-        return String(marked.parse(content, { renderer })).trim();
+        return marked.parse(content, { async: false }).trim();
     }, [content, termWidth]);
 
     const lines = useMemo(() => renderedMarkdown.split('\n'), [renderedMarkdown]);
